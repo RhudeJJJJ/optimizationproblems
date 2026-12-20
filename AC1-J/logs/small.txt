@@ -1,0 +1,2 @@
+n=2..7, heights 0..3 {'tied': 3238, 'constant': 18, 'positive': 18578} total 21834
+PASS small exact tests

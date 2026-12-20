@@ -1,0 +1,410 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=26mm,top=25mm,bottom=25mm,headheight=15pt,headsep=13pt,footskip=28pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathpazo}
+\usepackage[scaled=.91]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{microtype,booktabs,xcolor,fancyhdr,graphicx}
+\usepackage[hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{172E42}
+\definecolor{accent}{HTML}{006862}
+\definecolor{light}{HTML}{E8F4F2}
+\hypersetup{colorlinks=true,urlcolor=accent,citecolor=accent,linkcolor=accent,
+pdftitle={Optimal mass transfers and a quantitative refinement for the first autocorrelation constant},
+pdfauthor={Jonas J. Gebendorfer},
+pdfsubject={A fixed-grid certificate, an exhaustive pair search and a universal split}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{ink}\footnotesize\sffamily J.\ J.\ Gebendorfer}
+\fancyhead[R]{\color{ink}\footnotesize\sffamily The first autocorrelation constant}
+\fancyfoot[L]{\color{accent}\footnotesize\sffamily\leftmark}
+\fancyfoot[R]{\color{ink}\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\sectionmark}[1]{\markboth{\thesection\quad #1}{}}
+\fancypagestyle{first}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\color{accent}\footnotesize\sffamily Computational mathematics\quad / \quad Research note}
+\fancyfoot[R]{\color{ink}\small\sffamily\thepage}}
+\setlength{\parindent}{1.1em}
+\setlength{\parskip}{3pt plus .6pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.055}\selectfont\raggedbottom
+\newtheoremstyle{result}{8pt}{7pt}{\itshape}{}{\color{accent}\bfseries}{.}{.45em}{}
+\theoremstyle{result}
+\newtheorem{theorem}{Theorem}
+\newcommand{\C}{C_{1\mathrm{a}}}
+\newcommand{\nn}{989\,586}
+\newcommand{\upper}{1.502640214129079531}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\para}[1]{\par\medskip\noindent{\color{accent}\bfseries #1.}\enspace}
+\newcommand{\nextpage}[1]{\clearpage\section{#1}}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\LARGE\bfseries\color{ink} Optimal mass transfers and a quantitative refinement\\[4pt]
+for the first autocorrelation constant\par}
+\vspace{10pt}
+{\large Jonas J. Gebendorfer\par}
+{\small 21 December 2026\par}
+\end{center}
+\begin{abstract}
+A factored integer witness gives \(\C<\upper\).
+For the earlier vector \(Y\), we certify the best possible redistribution
+between any two cells, allowing a real amount of mass to move. A single
+transfer beats the best common binary split by over ten per cent in gain.
+We also give a cellwise refinement which decreases the quotient for every
+nonzero nonnegative vector, regardless of ties. It gives a quantitative
+separation between any fixed uniform grid and the continuous infimum.
+\end{abstract}
+
+\section{The upper bound}
+For nonnegative integrable \(f\) of positive mass supported on
+\([-1/4,1/4]\), let \(\C\) be the infimum of
+\(Q(f)=\lVert f*f\rVert_\infty/(\int f)^2\). For a vector \(a\) of heights
+on \(n\) equal cells use zero-based indices, extend by zero, and set
+\[
+ S=\sum_i a_i,\qquad c_j=\sum_i a_i a_{j-i},\qquad M=\max_j c_j,
+ \qquad q(a)=\frac{2nM}{S^2}.
+\]
+This is exactly \(Q(f)\). Two cell indicators convolve to a triangle of
+height \(1/(2n)\). The convolution is affine between its knots and has
+value \(c_j/(2n)\) at \(-1/2+(j+1)/(2n)\).
+
+\begin{theorem}
+The vector \(J\) of Section 5 satisfies \(\C\le q(J)<\upper\).
+\end{theorem}
+\noindent Starting from a reoptimised parent \(F\), we split the cells
+individually to give \(G\), then refine every cell of \(G\) by one common
+profile. The resulting 8.1 billion heights are specified by two arrays
+of length \(\nn\) and one of length 4,096. Only 23 pairs of convolution
+coefficients are required for the last step. The proof is in Section 5.
+
+\para{Separating the gains}
+The table gives upper endpoints rounded outwards at 18 decimal places.
+The one-pair experiment uses the published \(Y\)~[1].
+The branch producing \(F\) changes many cell masses at once.
+\begin{center}\small
+\renewcommand{\arraystretch}{1.13}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Construction & Cells & Upper endpoint\\\midrule
+Published \(Y\) & \(989\,586\) & 1.502640259205374934\\
+Best common binary split of \(Y\) & \(1\,979\,172\) & 1.502640259202540475\\
+Best one-pair transfer on \(Y\) & \(989\,586\) & 1.502640259202256078\\
+Earlier structured witness \(W\) & \(8\,106\,688\,512\) & 1.502640244451308522\\
+Reoptimised parent \(F\) & \(989\,586\) & 1.502640214269640710\\
+Cellwise split \(G\) & \(1\,979\,172\) & 1.502640214135758725\\
+Final witness \(J\) & \(8\,106\,688\,512\) & \textbf{\upper}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent The drop from \(W\) to \(J\) is \(3.0322228991\ldots\cdot10^{-8}\).
+Of this, \(3.0181667812\ldots\cdot10^{-8}\) is already present at \(F\) on the original grid.
+
+\nextpage{What local optimality requires}
+Keep \(S\) fixed and let \(K=\{j:c_j=M\}\) and \(P=\{i:a_i>0\}\). The
+admissible transfer from \(p\) to \(q\) is \(a(t)=a+t(e_q-e_p)\) for
+\(p\ne q\), \(0\le t\le a_p\). Its exact coefficients are
+\begin{equation}
+ c_j(t)=c_j-2t(a_{j-p}-a_{j-q})+
+ t^2\bigl(\mathbf1_{j=2p}+\mathbf1_{j=2q}-2\mathbf1_{j=p+q}\bigr).
+\end{equation}
+
+\begin{theorem}
+If \(n\ge2\) and \(K=\{k\}\), some transfer strictly decreases \(q(a)\)
+for all sufficiently small positive \(t\), with the same unique peak.
+\end{theorem}
+\begin{proof}
+Choose \(p\in P\) maximising \(a_{k-p}\) and \(q\) minimising \(a_{k-q}\)
+over all cells. The first value is positive since \(M>0\). If the two
+values differ, (1) gives a negative derivative. In the equality case
+every reflected index \(k-i\) has positive height. Hence \(k=n-1\)
+and all heights are positive and equal. Take \(p=0,q=n-1\).
+Then \(c_k(t)=M-2t^2\). In both cases the strict gap persists by continuity.
+\end{proof}
+
+\para{An explicit step}
+Write \(A=\max_i a_i\), \(\Delta=M-\max_{j\ne k}c_j\) and
+\(g=a_{k-p}-a_{k-q}\). For \(g>0\), a safe choice is
+\[
+ t=\min\{a_p/2,\ g/2,\ \Delta/(8A),\ A/8\}.
+\]
+In the constant case omit \(g/2\), which would give a zero step.
+By (1) the gap can narrow by at most
+\(4At+3t^2\le35\Delta/64\), while the peak drops by at least
+\(2tg-t^2>0\) for \(g>0\), or by \(2t^2\) in the constant case.
+With integer heights one may instead take \(t=1/(8A)\) and then clear
+denominators.
+
+\para{A simultaneous condition on all peaks}
+At any local minimum there are numbers \(\lambda_k\ge0\), \(k\in K\),
+of sum one such that
+\begin{equation}
+ b_i=\sum_{k\in K}\lambda_k a_{k-i}\ \ge\ M/S
+ \quad (0\le i<n),\qquad b_i=M/S\quad(i\in P).
+\end{equation}
+To see this, consider the matrix \(A_{ki}=a_{k-i}\), \(k\in K\).
+For any probability vector \(x\), the admissible direction \(Sx-a\) changes
+the active coefficients at rates \(2(S(Ax)_k-M)\). Local minimality
+forces \(\max_k(Ax)_k\ge M/S\). The vector \(x=a/S\) gives equality.
+By the finite minimax theorem, there is a distribution on the rows giving
+the lower bound in (2) in every column. Since \(\sum_i a_i b_i=M\), equality
+holds on \(P\). Conversely, (2) rules out a direction with strictly negative
+derivative at every active peak.
+
+This strengthens the support condition \(\{0,\ldots,n-1\}\subseteq K-P\).
+Coverage alone ignores the weights. Even (2) controls only the first
+variation, as seen for the constant vector in Theorem 2.
+
+\para{Why the first tie need not end the search}
+For \(Y\), the highest and second-highest coefficients differ by
+\(8\,609\,887\,028\,263\,546\,462\) against a peak of order \(10^{37}\).
+Preserving that peak throughout a search can be restrictive. We minimise
+the upper envelope of all coefficients along a complete transfer, allowing
+the identity of the maximiser to change.
+
+\nextpage{A global certificate for one transfer on Y}
+\begin{theorem}
+Among all changes of at most two heights of \(Y\) preserving their sum,
+the unique optimal nonzero move transfers mass from \(p=584266\)
+to \(q=31115\), measured in height units. The optimal real amount and the
+optimal integer amount are respectively
+\[
+ t_* = \frac{125367022809608651518739511}{27366904452273649},
+ \qquad t_{\mathbb Z}=4\,580\,971\,992 .
+\]
+\end{theorem}
+\begin{proof}
+For these two cells let \(i=891063\), \(j=350234\). Their two limiting
+coefficients are
+\[
+ c_i(t)=c_i-27330066471439906\,t,\qquad
+ c_j(t)=c_j+27403742433107392\,t.
+\]
+They intersect at \(t_*\), strictly between \(t_{\mathbb Z}\) and
+\(t_{\mathbb Z}+1\). Evaluating (1) at all indices with exact arithmetic
+shows that just these two are maximal at \(t_*\), and only \(i\) is maximal
+at \(t_{\mathbb Z}\). Moreover \(c_j(t_{\mathbb Z}+1)>c_i(t_{\mathbb Z})\).
+The two lines therefore certify both minima along this pair.
+
+Set \(T=c_i(t_{\mathbb Z})=60319551712854331247701142357875434032\).
+Any competing move must satisfy \(c_l(t)\le T\) for every \(l\).
+The following necessary tests apply even for real \(t\). Let
+\(D=\{l:c_l>T\}\) and now let \(p,q\) vary.
+\begin{enumerate}
+\item Removing \(t\) from \(p\) before adding it at \(q\) shows that the
+drop at \(l\) is at most \(2t a_{l-p}\). Thus each \(l\in D\) requires
+\(a_{l-p}>0\) and \(t\ge(c_l-T)/(2a_{l-p})\).
+Discard a donor if the bounds exceed \(a_p\).
+\item For \(l\ne p+q\), the quadratic term is nonnegative. At \(l\in D\)
+replace \(a_{l-p}\) in the preceding test by \(a_{l-p}-a_{l-q}\),
+again requiring a positive denominator. For \(l\notin D\) and a known
+lower bound \(t_0\) on \(t\), reject the pair whenever
+\[
+             2t_0(a_{l-q}-a_{l-p})>T-c_l .
+\]
+\end{enumerate}
+All lower bounds may be rounded down safely. To filter many donors
+together, replace \(a_{l-p}\) by its block maximum and \(t_0\) by its block
+minimum. Skip a test whenever the exceptional index is possible.
+There are 29 indices in \(D\), leaving 7,764 donors. Grouping by
+\(\lfloor p/1000\rfloor\) leaves 7,126,451 pairs before diagonal removal.
+The individual tests leave exactly the pair stated above.
+\end{proof}
+The gain for the integer move is \(3.11885578415\ldots\cdot10^{-12}\).
+The best common binary split \((1\pm t)Y_i\) gains
+\(2.83445884981\ldots\cdot10^{-12}\). In the units of the original grid, the
+largest odd and the individual even entries are
+\[
+ O=M(1-t^2),\qquad E_l=\tfrac12\big[(1+t)^2 c_l+(1-t)^2 c_{l-1}\big].
+\]
+For \(l=1194138\), the positive crossing of \(E_l\) with \(O\) lies
+between \(1/728103\) and \(1/728102\). Smaller absolute values give a
+larger \(O\). Beyond the crossing \(E_l(t)\ge E_l(|t|)\), with the latter
+increasing. The verifier checks that all other even entries lie below
+\(O\) up to the crossing by bounding their summed deficits.
+\nextpage{A split that works even at a tied maximum}
+A common binary split cannot lower the quotient when \(c_j=c_{j-1}=M\).
+Indeed the corresponding even coefficient, in the units of the original
+grid, becomes \((1+t^2)M\). A small variation of the split across cells
+removes this obstruction.
+
+\begin{theorem}
+For every nonzero nonnegative \(a\) on \(n\ge2\) cells, put \(N=n-1\) and
+\[
+ t_i=\frac{2N-i}{10N^2},\qquad
+ b_{2i}=a_i(1+t_i),\qquad b_{2i+1}=a_i(1-t_i).
+\]
+Each original cell keeps its mass and
+\[
+ q(b)\le\left(1-\frac{1}{100N^2}\right)q(a).
+\]
+\end{theorem}
+\begin{proof}
+Write \(t_i=u-vi\) with \(u=1/(5N)\), \(v=1/(10N^2)\).
+Let \(d_i=t_i a_i\), \(g=d*d\) and \(\eta=1/(100N^2)\).
+As \(u/2\le t_i\le u\), one has \(\eta c_j\le g_j\le u^2c_j\).
+Symmetry under \(i\leftrightarrow j-i\) gives
+\[
+          2(a*d)_j=(2u-vj)c_j .
+\]
+The new grid has twice as many cells and the sum of heights doubles.
+Thus the coefficients of \(b*b\) must be divided by two for comparison.
+At odd indices this gives \(c_j-g_j\le(1-\eta)M\).
+At even index \(2j\), the contributions of pairs of left children and pairs
+of right children give
+\begin{align*}
+ \tfrac12(b*b)_{2j}
+ &=\tfrac12\big[(1+2u-vj)c_j+(1-2u+v(j-1))c_{j-1}+g_j+g_{j-1}\big]\\
+ &\le (1-v/2+u^2)M=(1-\eta)M .
+\end{align*}
+Both prefactors of \(c\) are nonnegative for \(0\le j\le2N+1\), including
+the two ends with a missing coefficient. This proves the bound.
+\end{proof}
+\para{A gap for every finite uniform grid}
+Let \(C_n\) be the minimum on \(n\) equal cells. Compactness at fixed mass
+gives existence. Iterating Theorem 4 and using \(1-x\le e^{-x}\) yields
+\[
+ \C\le C_n\exp\!\left(-\sum_{r\ge0}\frac{1}{100(2^r n-1)^2}\right)
+ < C_n\exp\!\left(-\frac{1}{75n^2}\right)\quad(n\ge2).
+\]
+Thus no finite uniform step function attains the continuous infimum.
+For \(n=1\), splitting the unit height into \(4/3,2/3\) gives a factor
+of \(8/9\). The argument concerns equal-width grids. It makes no claim
+about arbitrary real breakpoints.
+
+\para{A distinction on the earlier witness}
+On \(W\), Theorem 4 guarantees a gain above \(2.28\cdot10^{-22}\).
+In contrast, any single nonnegative profile of integral one repeated in
+every cell gains less than \(1.4\cdot10^{-24}\). Indeed, writing \(K=p*p\)
+for this profile on \([0,1]\), the scaled convolution between adjacent knots
+is \(c_j K(1+r)+c_{j+1}K(r)\), \(0<r<1\). Its mean is a convex combination
+of the two coefficients. Thus the new quotient is at least
+\((2n/S^2)\max_j\min(c_j,c_{j+1})\), evaluated exactly for \(W\) in the
+supplement. The linear variation of the split escapes this restriction.
+
+\nextpage{The compact certificate for the final vector}
+Set \(n=\nn\) and \(L=4096\). The two gzip files \code{F.gz} and
+\code{DF.gz} in \code{data/} contain \(n\) consecutive little-endian 64-bit
+integers, unsigned heights \(F_i\) and signed offsets \(D_i\), respectively.
+The file \code{b.txt} lists \(L\) positive integers \(b_r\) in order. Define
+\begin{equation}
+ G_{2i}=F_i+D_i,\qquad G_{2i+1}=F_i-D_i,\qquad
+ J_{Lk+r}=G_k b_r\quad (0\le r<L).
+\end{equation}
+All \(|D_i|\le F_i\), with 890,321 nonzero offsets.
+The first split preserves the integral on each parent cell. To preserve it
+again, one may multiply \(J\) by \(L/S_b\), which leaves the quotient unchanged.
+Here \(S_b=4096000000000000002\).
+
+\para{Reduction to adjacent coefficients}
+Write \(z=G*G\) and \(h=b*b\), with both arrays extended by zero. Then
+\begin{equation}
+ (J*J)_{(i+1)L+r-1}=z_i h_{L-1+r}+z_{i+1}h_{r-1}
+ \qquad(0\le r\le L).
+\end{equation}
+The within-cell indices add to a number in \([0,2L-2]\). The two displayed
+possibilities are the only ones with the required residue modulo \(L\).
+Taking \(-1\le i\le4n-2\) covers every coefficient, with repeated endpoints
+and outer zeros. Both weights are nonnegative. Thus a pair dominated
+coordinatewise by another may be dropped. Sorting pairs by decreasing
+first coordinate, breaking ties by decreasing second coordinate, we keep
+only strict records of the second. Exactly 23 pairs remain.
+This also preserves the maximum of the minimum of consecutive coefficients,
+since consecutive phases are covered by the same pair.
+
+\para{Proof of Theorem 1}
+For \(F\), the maximum is at index 889406. For \(G\) it is at 2332405.
+The exact sums and maxima are
+\[
+\begin{aligned}
+ S_F &= 8913398255119329127941, & M_F &=\text{\scriptsize\texttt{60319549887378973607269459898480883501}},\\
+ S_G &= 2S_F, & M_G &=\text{\scriptsize\texttt{120639099764009265021267142762524159516}}.
+\end{aligned}
+\]
+Evaluating (4) gives the maximum of \(J*J\) at index 2972433812.
+The inputs to the final quotient are
+\[
+\begin{aligned}
+ m&=2nL=8\,106\,688\,512,\\
+ S_J&=73018558505937544251746265020477316511764,\\
+ M_J&=\text{\scriptsize\texttt{494137752631185521430617447628233711811586727307213235783861848843946402}}.
+\end{aligned}
+\]
+With \(u=1502640214129079531\), integer comparisons give
+\[
+ (u-1)S_J^2 < 10^{18}\,2m M_J < u S_J^2 .
+\]
+These numbers prove the bound and the stated rounding. \hfill\(\square\)
+\para{Further shared profiles}
+The argument on page 4 applies also to \(J\). The maximum over minima
+of adjacent coefficients falls short of \(M_J\) by
+\[
+ 550078305462977769837180477863551646093844082746 .
+\]
+Hence any further shared profile can improve \(q(J)\) by less than
+\(1.7\cdot10^{-24}\). Theorem 4 guarantees a gain above \(2.28\cdot10^{-22}\)
+with a varying profile. The guaranteed gain is below the precision of the table.
+
+\nextpage{Verification, discovery and scope}
+\para{Replaying the bound}
+Run \code{python3 -I check.py final} in the extracted supplement.
+This requires only 64-bit CPython with the standard C decimal extension
+and the files \code{F.gz}, \code{DF.gz} and \code{b.txt} in \code{data/}. The verifier packs the heights into decimal blocks
+of width \(w\), where \(10^w>n\max_i a_i^2\). Since every coefficient is
+smaller than this radix, the square recovers all coefficients without
+carries. Inexact and rounded arithmetic raise exceptions. The program
+checks the sum of coefficients and recomputes the peak by direct summation.
+
+The second implementation, \code{python3 -I audit.py}, uses GNU C++17
+and GMP with 192-bit blocks. It compares all coefficients with modular
+convolutions for five primes whose product exceeds the verified coefficient
+bound. It squares \(b\) by direct summation. To verify (4) it uses the
+upper envelope of the lines \(z_i+(z_{i+1}-z_i)t\) at the ratio of
+the second weight to the sum of the two weights. Eleven lines survive.
+Both internal computations give the same reduced fraction.
+
+\para{Replaying the transfer result}
+Run \code{python3 -I check.py transfer} with GNU C++17 available.
+The program reconstructs \(Y*Y\) and evaluates (1) at both proposed
+amounts, clearing denominators at \(t_*\). It then compiles
+\code{eliminate.cpp} and passes the exact coefficients to the filter of
+Section 3. It also checks the common split comparison.
+Running \code{python3 -I check.py} checks the entire table, including
+the earlier structured witness \(W\). The earlier
+\(W\) uses (3) with the files \code{B.gz}, \code{DB.gz} and \code{profile.txt}.
+
+\para{Finding the new heights}
+The search starts from \(B\), an earlier reoptimisation of \(Y\).
+At mean height one, we minimise weighted squared excesses above a moving
+target, using fast Fourier transforms for convolution and its adjoint.
+The active rows change as the target moves. A small linear programme
+corrects the largest residuals before rounding the heights at scale
+\(2^{53}\).
+For \(G\), we vary the offsets around multiples of \(F\). The even entries
+respond linearly through successive differences of \(F*D\), while the odd
+entries respond quadratically through \(D*D\). We fit a combination of
+three numerical directions against both sets of constraints.
+For the final profile, we take Fourier square roots of a centred target
+built from the deficits of adjacent pairs in (4), then iterate with the
+updated weights. The archive supplies search code and the final integers.
+The quoted bound depends only on the latter. We have no certificate of
+local or global optimality for \(F,G\) or \(J\).
+
+\para{Provenance}
+The data retain CC BY-NC-SA 4.0. \(Y\) builds on Shuang Sun's construction
+[2] from G.~Du and L.~S.~Cumes as refined by Mats Heming Julner with
+Escapement. Claude suggested applying the earlier XI-R split to \(Y\).
+OpenAI ChatGPT and Codex assisted with analysis, numerical search,
+verification and writing. All checks reported here were run internally.
+
+\begingroup\small\parindent=0pt
+\par [1] J.~J.~Gebendorfer. \emph{An improved upper bound for the first autocorrelation constant}.
+\href{https://doi.org/10.5281/zenodo.25464848}{Zenodo 10.5281/zenodo.25464848}, 20 December 2026.
+\par [2] S.~Sun. \emph{An upper bound for the first autocorrelation constant}.
+\href{https://github.com/DeepLSUN/optimization-certificates/tree/0c6a2ea7660f6ee9ac14b7d307ee82e5d9c22db1/bound-1a}{Data at revision 0c6a2ea766}.
+See also \href{https://github.com/teorth/optimizationproblems/blob/main/constants/1a.md}{T.~Tao and contributors, Optimization Problems, 1a}.
+\endgroup
+\end{document}
