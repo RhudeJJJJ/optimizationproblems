@@ -1,0 +1,2 @@
+g++ -std=c++17 -O3 -march=native -ffast-math -fopenmp "$1.cpp" -o "$1" -l:libfftw3_threads.so.3 -l:libfftw3.so.3
+
