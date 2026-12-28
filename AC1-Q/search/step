@@ -1,0 +1,5 @@
+set -eu
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=4
+./clipped "$1" "$2" "$3" "$4" .34 50 > "$2.log"
+python3 refine.py "$2best" "$2" > "$2.ref"
+./dump 989586 8 "$2.coeff" < "$2.raw" |tee "$2.out"
